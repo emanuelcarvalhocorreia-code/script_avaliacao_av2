@@ -333,13 +333,13 @@ SELECT * FROM pagamento;
 
 
 
--- 2 questao
+-- 2 QUESTAO
 SELECT nome,endereco
   FROM loja 
   ORDER by nome asc 
    LIMIT 3 ;
 
- -- 3 questao
+ -- 3 QUESTAO
 SELECT 
     r.nome AS roupa_nome,
     r.preco AS preco,
@@ -353,5 +353,11 @@ WHERE
 ORDER BY 
     r.preco DESC;
 
+  -- 7 QUESTAO
+     SELECT r.nome AS roupa, e.quantidade, l.nome AS loja
+      FROM estoque e
+     INNER  JOIN roupa r ON e.fk_roupa = r.id_roupa
+      INNER  JOIN loja l ON e.fk_loja = l.id_loja
+         WHERE e.quantidade < 20
+         ORDER BY e.quantidade ASC;
 
- 
