@@ -237,7 +237,21 @@ INSERT INTO vitrine (nome_exibicao, ativa, fk_loja) VALUES
 ('Especial Inverno Santa Felicidade', TRUE, 6),
 ('Moda Casual Cabral', TRUE, 7),
 ('Novidades da Estação SJP', TRUE, 8),
-('Vitrine Principal Loja Online', TRUE, 9),
+('Vitrine Principal Loja Online', TRUE, 9),-- ==========================================
+-- 0. REMOÇÃO DE TABELAS EXISTENTES (CASO NECESSÁRIO)
+-- ==========================================
+DROP TABLE IF EXISTS sessao_usuario CASCADE;
+DROP TABLE IF EXISTS diagnostico_compatibilidade CASCADE;
+DROP TABLE IF EXISTS relatorio_divergencia CASCADE;
+DROP TABLE IF EXISTS consentimento_usuario CASCADE;
+DROP TABLE IF EXISTS notificacao CASCADE;
+DROP TABLE IF EXISTS requisito_aplicativo CASCADE;
+DROP TABLE IF EXISTS dispositivo CASCADE;
+…-- 9. Testar tabela diagnostico_compatibilidade
+SELECT * FROM diagnostico_compatibilidade;
+
+-- 10. Testar tabela sessao_usuario
+SELECT * FROM sessao_usuario;
 ('Liquidação de Coleção Boqueirão', FALSE, 10);
 
 -- 8. PEDIDO
@@ -313,15 +327,14 @@ SELECT * FROM item_pedido;
 
 -- 10. Testar tabela pagamento
 SELECT * FROM pagamento;
-Exibindo 1_script_betinhas.sql…
 
-
+-- 2 questao
 SELECT nome,endereco
   FROM loja 
   ORDER by nome asc 
    LIMIT 3 ;
 
-
+ -- 3 questao
 SELECT 
     r.nome AS roupa_nome,
     r.preco AS preco,
@@ -334,3 +347,6 @@ WHERE
     r.preco > 200.00
 ORDER BY 
     r.preco DESC;
+
+
+ 
