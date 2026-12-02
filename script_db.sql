@@ -355,9 +355,13 @@ ORDER BY
 
   -- 7 QUESTAO
      SELECT r.nome AS roupa, e.quantidade, l.nome AS loja
-      FROM estoque e
+     FROM estoque e
      INNER  JOIN roupa r ON e.fk_roupa = r.id_roupa
       INNER  JOIN loja l ON e.fk_loja = l.id_loja
-         WHERE e.quantidade < 20
-         ORDER BY e.quantidade ASC;
+        WHERE e.quantidade < 20
+       ORDER BY e.quantidade ASC;
+
+  --9 QUESTAO
+  SELECT pg.id_pedido, pg.forma_pagamento, pg.valor, p.canal_venda
+     FROM pagamento pg
 
