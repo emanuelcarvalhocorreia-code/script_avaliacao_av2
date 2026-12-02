@@ -333,35 +333,48 @@ SELECT * FROM pagamento;
 
 
 
--- 2 QUESTAO
-SELECT nome,endereco
-  FROM loja 
-  ORDER by nome asc 
-   LIMIT 3 ;
+  -- 2 questão
 
- -- 3 QUESTAO
-SELECT 
-    r.nome AS roupa_nome,
-    r.preco AS preco,
-    e.nome AS estilo_nome
-FROM 
-    roupa r
-INNER JOIN 
-    estilo e ON r.fk_estilo = e.id_estilo
-WHERE 
-    r.preco > 200.00
-ORDER BY 
-    r.preco DESC;
+       SELECT nome,endereco
+       FROM loja 
+       ORDER by nome asc 
+        LIMIT 3 ;
 
-  -- 7 QUESTAO
-     SELECT r.nome AS roupa, e.quantidade, l.nome AS loja
-     FROM estoque e
-     INNER  JOIN roupa r ON e.fk_roupa = r.id_roupa
+  -- 3 questão
+  
+      SELECT 
+        r.nome AS roupa_nome,
+        r.preco AS preco,
+        e.nome AS estilo_nome
+      FROM 
+        roupa r
+      INNER JOIN 
+        estilo e ON r.fk_estilo = e.id_estilo
+      WHERE 
+        r.preco > 200.00
+      ORDER BY 
+      r.preco DESC;
+
+  -- 7 questão
+
+      SELECT r.nome AS roupa, e.quantidade, l.nome AS loja
+      FROM estoque e
+      INNER  JOIN roupa r ON e.fk_roupa = r.id_roupa
       INNER  JOIN loja l ON e.fk_loja = l.id_loja
-        WHERE e.quantidade < 20
-       ORDER BY e.quantidade ASC;
+      WHERE e.quantidade < 20
+      ORDER BY e.quantidade ASC;
 
-  --9 QUESTAO
-  SELECT pg.id_pedido, pg.forma_pagamento, pg.valor, p.canal_venda
-     FROM pagamento pg
+
+  -- 9 questão
+
+       SELECT 
+        p.id_pedido,         
+        pg.forma_pagamento, 
+        pg.valor, 
+        p.canal_venda
+        FROM pagamento pg
+        JOIN pedido p ON pg.fk_pedido = p.id_pedido
+        WHERE pg.status <> 'Aprovado'
+        ORDER BY pg.valor DESC;
+
 
