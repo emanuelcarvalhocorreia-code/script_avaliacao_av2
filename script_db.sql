@@ -333,15 +333,15 @@ SELECT * FROM pagamento;
 
 
 
-  -- 2 questão
+  --  questão 02
 
        SELECT nome,endereco
        FROM loja 
        ORDER by nome asc 
         LIMIT 3 ;
 
-  -- 3 questão
-  
+  --  questão 03
+
       SELECT 
         r.nome AS roupa_nome,
         r.preco AS preco,
@@ -355,7 +355,7 @@ SELECT * FROM pagamento;
       ORDER BY 
       r.preco DESC;
 
-  -- 7 questão
+  -- questão 07
 
       SELECT r.nome AS roupa, e.quantidade, l.nome AS loja
       FROM estoque e
@@ -365,7 +365,7 @@ SELECT * FROM pagamento;
       ORDER BY e.quantidade ASC;
 
 
-  -- 9 questão
+  -- questão 09
 
        SELECT 
         p.id_pedido,         
@@ -373,8 +373,19 @@ SELECT * FROM pagamento;
         pg.valor, 
         p.canal_venda
         FROM pagamento pg
-        JOIN pedido p ON pg.fk_pedido = p.id_pedido
+        INNER JOIN pedido p ON pg.fk_pedido = p.id_pedido
         WHERE pg.status <> 'Aprovado'
         ORDER BY pg.valor DESC;
 
+
+      -- questão 10
+
+      SELECT c.nome AS cliente, r.nome AS roupa,
+      i.quantidade, i.preco_unitario
+      FROM item_pedido i
+      INNER JOIN pedido p ON i.fk_pedido = p.id_pedido
+      INNER JOIN cliente c ON p.fk_cliente = c.id_cliente
+      INNER JOIN roupa r ON i.fk_roupa = r.id_roupa
+      ORDER BY i.preco_unitario DESC
+       LIMIT 4;
 
