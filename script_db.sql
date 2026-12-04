@@ -395,4 +395,3 @@ SELECT * FROM pagamento;
       INNER JOIN roupa r ON i.fk_roupa = r.id_roupa
       ORDER BY i.preco_unitario DESC
        LIMIT 4 ;
-
